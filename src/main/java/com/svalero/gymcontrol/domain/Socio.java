@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "socios")
@@ -50,4 +51,10 @@ public class Socio {
     @NotNull
     @Column(nullable = false)
     private Boolean activo = true;
+
+    @OneToMany(mappedBy = "socio")
+    private List<Reserva> reservas;
+
+    @OneToMany(mappedBy = "socio")
+    private List<Pago> pagos;
 }

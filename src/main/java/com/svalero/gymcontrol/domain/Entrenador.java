@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "entrenadores")
@@ -54,4 +55,7 @@ public class Entrenador {
     @NotNull
     @Column(nullable = false)
     private Boolean activo = true;
+
+    @OneToMany(mappedBy = "entrenador")
+    private List<Clase> clases;
 }
