@@ -4,6 +4,8 @@ import com.svalero.gymcontrol.domain.Actividad;
 import com.svalero.gymcontrol.repository.ActividadRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 @Service
 public class ActividadService {
 
@@ -24,6 +26,11 @@ public class ActividadService {
     }
 
     public Actividad guardar(Actividad actividad) {
+
+        if (actividad.getFechaCreacion() == null) {
+            actividad.setFechaCreacion(LocalDate.now());
+        }
+
         return actividadRepository.save(actividad);
     }
 

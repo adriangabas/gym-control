@@ -2,7 +2,9 @@ package com.svalero.gymcontrol.service;
 
 import com.svalero.gymcontrol.domain.Clase;
 import com.svalero.gymcontrol.repository.ClaseRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ClaseService {
@@ -20,7 +22,10 @@ public class ClaseService {
     public Clase obtenerPorId(Long id) {
         return claseRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Clase no encontrada"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Clase no encontrada"
+                        ));
     }
 
     public Clase guardar(Clase clase) {

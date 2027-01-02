@@ -27,6 +27,25 @@ public class SocioService {
         return socioRepository.save(socio);
     }
 
+    public Socio actualizar(Long id, Socio datos) {
+        Socio socio = obtenerPorId(id);
+
+        socio.setNombre(datos.getNombre());
+        socio.setApellidos(datos.getApellidos());
+        socio.setEmail(datos.getEmail());
+        socio.setTelefono(datos.getTelefono());
+        socio.setFechaNacimiento(datos.getFechaNacimiento());
+        socio.setFechaAlta(datos.getFechaAlta());
+        socio.setActivo(datos.getActivo());
+
+        return socioRepository.save(socio);
+    }
+
+    public void eliminar(Long id) {
+        Socio socio = obtenerPorId(id);
+        socioRepository.delete(socio);
+    }
+
     public Socio desactivar(Long id) {
         Socio socio = obtenerPorId(id);
         socio.setActivo(false);

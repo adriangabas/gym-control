@@ -1,6 +1,6 @@
-
 package com.svalero.gymcontrol.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -57,6 +57,7 @@ public class Actividad {
     @Column(nullable = false)
     private LocalDate fechaCreacion;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "actividad")
     private List<Clase> clases;
 }
