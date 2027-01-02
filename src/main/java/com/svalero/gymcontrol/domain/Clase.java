@@ -1,6 +1,7 @@
 
 package com.svalero.gymcontrol.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -62,6 +63,7 @@ public class Clase {
     @JoinColumn(name = "entrenador_id", nullable = false)
     private Entrenador entrenador;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "clase")
     private List<Reserva> reservas;
 }

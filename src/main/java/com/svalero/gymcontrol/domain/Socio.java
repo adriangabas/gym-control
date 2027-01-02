@@ -1,6 +1,6 @@
-
 package com.svalero.gymcontrol.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -52,9 +52,11 @@ public class Socio {
     @Column(nullable = false)
     private Boolean activo = true;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "socio")
     private List<Reserva> reservas;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "socio")
     private List<Pago> pagos;
 }
